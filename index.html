@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>“Siz qonunni bilasizmi?” — Konstitutsiya tanlov testi</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-orb bg-orb--1"></div>
+  <div class="bg-orb bg-orb--2"></div>
+
+  <main class="page">
+    <!-- Bosh sahifa va ro'yxatdan o'tish -->
+    <section id="startScreen" class="card animate-screen">
+      <div class="hero">
+        <div class="hero__pattern"></div>
+        <span class="hero__badge">8-DEKABR — KONSTITUTSIYA KUNI</span>
+        <h1 class="hero__title">“Siz qonunni bilasizmi?”</h1>
+        <p class="hero__subtitle">
+          O‘zbekiston Respublikasi Konstitutsiyasi bo‘yicha tanlov testi. Test yakunida sertifikat olasiz.
+        </p>
+
+        <div class="levels">
+          <div class="level-box" data-grade="1">
+            <strong>1–4-sinf</strong>
+            <span>8 ta savol</span>
+          </div>
+          <div class="level-box" data-grade="5">
+            <strong>5–8-sinf</strong>
+            <span>12 ta savol</span>
+          </div>
+          <div class="level-box level-box--active" data-grade="9">
+            <strong>9–11-sinf</strong>
+            <span>15 ta savol</span>
+          </div>
+        </div>
+      </div>
+
+      <form id="regForm" class="form-wrap">
+        <div class="form-header">
+          <h2 class="form-title">Ro‘yxatdan o‘tish</h2>
+          <p class="form-desc">
+            Ma’lumotlar sertifikatga yoziladi, shuning uchun to‘g‘ri kiriting.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="fullName">Ism va familiya</label>
+            <input
+              type="text"
+              id="fullName"
+              placeholder="Masalan: Karimov Aziz"
+              required
+            />
+          </div>
+
+          <div class="field">
+            <label for="grade">Sinf</label>
+            <select id="grade" required>
+              <option value="">Tanlang</option>
+              <option value="1">1-sinf</option>
+              <option value="2">2-sinf</option>
+              <option value="3">3-sinf</option>
+              <option value="4">4-sinf</option>
+              <option value="5">5-sinf</option>
+              <option value="6">6-sinf</option>
+              <option value="7">7-sinf</option>
+              <option value="8">8-sinf</option>
+              <option value="9">9-sinf</option>
+              <option value="10">10-sinf</option>
+              <option value="11">11-sinf</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="district">Tuman (shahar)</label>
+            <input
+              type="text"
+              id="district"
+              placeholder="Masalan: Ishtixon tumani"
+              required
+            />
+          </div>
+
+          <div class="field">
+            <label for="school">Maktab</label>
+            <input
+              type="text"
+              id="school"
+              placeholder="Masalan: 34-maktab"
+              required
+            />
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn--gold btn--pulse">
+          <span>Testni boshlash</span>
+          <span class="btn__arrow">→</span>
+        </button>
+      </form>
+
+      <footer class="footer-note">
+        <span>@Maktabhujjatlari</span>
+        <span>11-maktab • Konstitutsiya tanlovi</span>
+      </footer>
+    </section>
+
+    <!-- Test jarayoni -->
+    <section id="quizScreen" class="card hidden">
+      <div class="quiz-top">
+        <div>
+          <span id="qBadge" class="q-badge">Savol 1 / 15</span>
+          <h2 id="qArticle" class="q-article">Konstitutsiya asoslari</h2>
+        </div>
+        <div class="q-meta">
+          <span id="qStudent" class="student-pill"></span>
+        </div>
+      </div>
+
+      <div class="progress">
+        <div id="progressBar" class="progress__bar"></div>
+      </div>
+
+      <div id="questionContainer" class="question-container">
+        <h3 id="qText" class="q-text"></h3>
+        <div id="optionsBox" class="options"></div>
+      </div>
+
+      <div class="quiz-actions">
+        <button id="nextBtn" type="button" class="btn btn--navy" disabled>
+          Keyingi savol →
+        </button>
+      </div>
+    </section>
+
+    <!-- Natija va Sertifikat -->
+    <section id="resultScreen" class="card hidden">
+      <div class="result-head">
+        <div id="scoreRing" class="score-ring">0%</div>
+        <div>
+          <h2 id="scoreSummary" class="score-title">15 / 15 to‘g‘ri javob</h2>
+          <p id="rankLabel" class="rank-label">Natija: I darajali sertifikat</p>
+        </div>
+      </div>
+
+      <div id="certPreview" class="cert-frame">
+        <div class="cert">
+          <div class="cert__shine"></div>
+          <div class="cert__corner cert__corner--tl"></div>
+          <div class="cert__corner cert__corner--tr"></div>
+          <div class="cert__corner cert__corner--bl"></div>
+          <div class="cert__corner cert__corner--br"></div>
+
+          <div class="cert__flag">
+            <span class="flag-blue"></span>
+            <span class="flag-white"></span>
+            <span class="flag-green"></span>
+          </div>
+
+          <p class="cert__top">8-DEKABR — O‘ZBEKISTON RESPUBLIKASI KONSTITUTSIYASI KUNI</p>
+          <h2 class="cert__title">SERTIFIKAT</h2>
+          <p id="certDegree" class="cert__degree">I DARAJALI</p>
+
+          <p id="certInfo" class="cert__info"></p>
+          <div id="certName" class="cert__name"></div>
+
+          <p id="certText" class="cert__text"></p>
+
+          <div class="cert__bottom">
+            <div>
+              <small>Sana:</small>
+              <strong id="certDate"></strong>
+            </div>
+
+            <div class="cert__emblem">
+              <div class="emblem-circle">KONSTITUTSIYA<br />TANLOVI</div>
+              <span>Tanlov hay’ati</span>
+            </div>
+
+            <div class="cert__right">
+              <small>Tasdiqlovchi:</small>
+              <strong>Maktab ma’muriyati</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="result-actions">
+        <button id="printBtn" type="button" class="btn btn--gold">
+          Sertifikatni chop etish / PDF saqlash
+        </button>
+        <button id="restartBtn" type="button" class="btn btn--outline">
+          Qayta topshirish
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
